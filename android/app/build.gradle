@@ -10,7 +10,8 @@ def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 def keystorePropertiesFile = rootProject.file("keystore.properties")
 def keystoreProperties = new Properties()
 if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+    def propsContent = keystorePropertiesFile.getText("UTF-8").replace("\uFEFF", "")
+    keystoreProperties.load(new StringReader(propsContent))
 }
 
 android {

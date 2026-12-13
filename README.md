@@ -105,5 +105,20 @@ C:\Android\build-tools\37.0.0\apksigner.bat verify --print-certs app\build\outpu
    - (Jika Play Console meminta Play App Signing, pilih *Use Google-generated key* dan upload AAB yang sudah di-sign dengan `sakuku-release.jks` sebagai *upload key*).
 
 2. **Via GitHub Releases / Distribusi Langsung (APK):**
-   - Upload file **`app-release.apk`** ke GitHub Releases / Google Drive / website.
-   - Pengguna Android tinggal mengunduh dan meng-install `.apk` tersebut.
+   - **Manual:** File siap upload ada di folder `release/` (`SakuKu-v1.0.0.apk`, `SakuKu-v1.0.0.aab`, `SHA256SUMS.txt`, dan `RELEASE_NOTES.md`). Buka **Releases -> Draft a new release** di repo GitHub, buat tag `v1.0.0`, dan unggah file-file tersebut.
+   - **Otomatis via GitHub Actions (`.github/workflows/android-release.yml`):**
+     Tambahkan 4 *Repository Secrets* di **GitHub Repo -> Settings -> Secrets and variables -> Actions**:
+     - `ANDROID_KEYSTORE_BASE64` — hasil base64 dari `android/sakuku-release.jks`:
+       ```powershell
+       [Convert]::ToBase64String([IO.File]::ReadAllBytes("android\sakuku-release.jks")) | Set-Clipboard
+       ```
+     - `ANDROID_KEYSTORE_PASSWORD` — isi `storePassword` dari `android/keystore.properties`
+     - `ANDROID_KEY_ALIAS` — `sakuku`
+     - `ANDROID_KEY_PASSWORD` — isi `keyPassword` dari `android/keystore.properties`
+
+     Setelah itu cukup push tag `v*` ke GitHub:
+     ```powershell
+     git tag v1.0.0
+     git push origin v1.0.0
+     ```
+     Workflow akan otomatis membuild APK & AAB bertanda tangan lalu menerbitkan GitHub Release beserta `SHA256SUMS.txt`.

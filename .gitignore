@@ -1,5 +1,7 @@
 node_modules/
 android/keystore.properties
+android/local.properties
 *.jks
 *.keystore
+release/
 .DS_Store
