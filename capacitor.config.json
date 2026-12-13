@@ -1,0 +1,35 @@
+{
+  "appId": "com.sakuku.app",
+  "appName": "SakuKu",
+  "webDir": "www",
+  "backgroundColor": "#0E0A1F",
+  "server": {
+    "url": "https://sakukurpl.vercel.app",
+    "cleartext": false,
+    "androidScheme": "https",
+    "allowNavigation": [
+      "sakukurpl.vercel.app",
+      "*.sakukurpl.vercel.app"
+    ],
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "backgroundColor": "#0E0A1F",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#0E0A1F",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "DARK",
+      "backgroundColor": "#0E0A1F"
+    }
+  }
+}

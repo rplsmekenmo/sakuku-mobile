@@ -1,0 +1,26 @@
+{
+  "name": "SakuKu - Personal Finance Manager",
+  "short_name": "SakuKu",
+  "description": "Kelola dompet, transaksi, anggaran, dan target tabunganmu dengan SakuKu.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0E0A1F",
+  "theme_color": "#7C4DFF",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

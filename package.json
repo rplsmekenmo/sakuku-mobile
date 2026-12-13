@@ -1,0 +1,28 @@
+{
+  "name": "sakuku-mobile",
+  "version": "1.0.0",
+  "description": "SakuKu Mobile (Capacitor + PWA wrapper for https://sakukurpl.vercel.app/)",
+  "main": "index.js",
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "android:debug": "cd android && gradlew.bat assembleDebug",
+    "android:release": "cd android && gradlew.bat assembleRelease",
+    "android:bundle": "cd android && gradlew.bat bundleRelease"
+  },
+  "keywords": [
+    "sakuku",
+    "capacitor",
+    "pwa",
+    "android"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  }
+}
